@@ -18,7 +18,7 @@ env:
   GODOT_RELEASE: "stable"
   PRESET_NAME: "Android Debug"
   APK_PATH: "build/gali_delivery_debug.apk"
-  ANDROID_HOME: "/usr/local/lib/android/sdk"
+  ANDROID_HOME: "/usr//lib/android/sdk"
   ANDROID_SDK_ROOT: "/usr/local/lib/android/sdk"
   ANDROID_BUILD_TOOLS: "34.0.0"
   ANDROID_PLATFORM: "android-34"
@@ -194,3 +194,4 @@ jobs:
           path: build/gali_delivery_debug.apk
           if-no-files-found: error
           retention-days: 14
+          
