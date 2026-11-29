@@ -39,38 +39,21 @@ jobs:
       - name: Extract Godot project
         run: |
           set -euo pipefail
-
-          test -f gali_delivery_github_ready.zip || {
-            echo "::error::Project ZIP not found"
-            ls -la
-            exit 1
-          }
-
+          test -f gali_delivery_github_ready.zip
           mkdir -p project
           unzip -oq gali_delivery_github_ready.zip -d project
 
           PROJECT_FILE=$(find project -name project.godot -print -quit)
-
           if [ -z "$PROJECT_FILE" ]; then
-            echo "::error::project.godot not found inside ZIP"
-            find project -maxdepth 3 -type f | head -100
+            echo "::error::project.godot not found"
             exit 1
           fi
 
           PROJECT_DIR=$(dirname "$PROJECT_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-          test -f "$PROJECT_DIR/export_presets.cfg" || {
-            echo "::error::export_presets.cfg not found"
-            exit 1
-          }
-
-          grep -Fq 'name="Android Debug"' "$PROJECT_DIR/export_presets.cfg" || {
-            echo "::error::Android Debug preset not found"
-            exit 1
-          }
-
-          echo "Project found: $PROJECT_DIR"
+          test -f "$PROJECT_DIR/export_presets.cfg"
+          grep -Fq 'name="Android Debug"' "$PROJECT_DIR/export_presets.cfg"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -78,24 +61,25 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android SDK packages
+      - name: Install Android SDK packages and accept licenses
         shell: bash
         run: |
-          set -e
+          set -eu
 
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" \
             -type f -name sdkmanager | sort -V | tail -1)
 
           if [ -z "$SDKMANAGER" ]; then
-            echo "::error::Android sdkmanager not found"
+            echo "::error::sdkmanager not found"
             exit 1
           fi
 
           echo "Using: $SDKMANAGER"
+          "$SDKMANAGER" --version
 
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
 
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
             "platform-tools" \
             "platforms;${ANDROID_PLATFORM}" \
             "build-tools;${ANDROID_BUILD_TOOLS}"
@@ -107,30 +91,25 @@ jobs:
           path: |
             ~/godot-bin
             ~/.local/share/godot/export_templates/4.3.stable
-          key: godot-4.3-stable-android-v1
+          key: godot-4.3-stable-android-v2
 
-      - name: Download Godot 4.3 and templates
+      - name: Download Godot and export templates
         if: steps.godot-cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
-
           BASE="https://github.com/godotengine/godot/releases/download/4.3-stable"
 
           mkdir -p "$HOME/godot-bin"
           mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable"
 
-          curl -fsSL --retry 3 \
-            -o godot.zip \
+          curl -fsSL --retry 3 -o godot.zip \
             "$BASE/Godot_v4.3-stable_linux.x86_64.zip"
-
           unzip -q godot.zip -d "$HOME/godot-bin"
 
           chmod +x "$HOME/godot-bin/Godot_v4.3-stable_linux.x86_64"
 
-          curl -fsSL --retry 3 \
-            -o templates.tpz \
+          curl -fsSL --retry 3 -o templates.tpz \
             "$BASE/Godot_v4.3-stable_export_templates.tpz"
-
           mkdir -p templates
           unzip -q templates.tpz -d templates
 
@@ -140,26 +119,19 @@ jobs:
       - name: Prepare Godot
         run: |
           set -euo pipefail
-
           GODOT="$HOME/godot-bin/Godot_v4.3-stable_linux.x86_64"
 
           test -x "$GODOT"
-
           ln -sf "$GODOT" "$HOME/godot-bin/godot"
           echo "$HOME/godot-bin" >> "$GITHUB_PATH"
 
-          test -f "$HOME/.local/share/godot/export_templates/4.3.stable/android_debug.apk" || {
-            echo "::error::Android debug export template missing"
-            ls -la "$HOME/.local/share/godot/export_templates/4.3.stable/"
-            exit 1
-          }
+          test -f "$HOME/.local/share/godot/export_templates/4.3.stable/android_debug.apk"
 
           "$GODOT" --version
 
-      - name: Create Android debug keystore
+      - name: Create debug keystore
         run: |
           set -euo pipefail
-
           mkdir -p "$(dirname "$DEBUG_KEYSTORE")"
 
           keytool -genkeypair -v \
@@ -167,15 +139,12 @@ jobs:
             -alias "$DEBUG_KEYSTORE_USER" \
             -storepass "$DEBUG_KEYSTORE_PASS" \
             -keypass "$DEBUG_KEYSTORE_PASS" \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Configure Godot Android settings
         run: |
           set -euo pipefail
-
           mkdir -p "$HOME/.config/godot"
 
           cat > "$HOME/.config/godot/editor_settings-4.3.tres" <<EOF
@@ -189,18 +158,14 @@ jobs:
           export/android/debug_keystore_pass = "$DEBUG_KEYSTORE_PASS"
           EOF
 
-      - name: Import Godot project
+      - name: Import project resources
         run: |
           set -euo pipefail
-
-          godot --headless \
-            --path "$PROJECT_DIR" \
-            --editor --quit
+          godot --headless --path "$PROJECT_DIR" --editor --quit
 
       - name: Export Android Debug APK
         run: |
           set -euo pipefail
-
           mkdir -p "$GITHUB_WORKSPACE/build"
 
           godot --headless --verbose \
@@ -208,17 +173,12 @@ jobs:
             --export-debug "$PRESET_NAME" \
             "$GITHUB_WORKSPACE/$APK_PATH"
 
-          test -s "$GITHUB_WORKSPACE/$APK_PATH" || {
-            echo "::error::APK was not produced"
-            exit 1
-          }
-
+          test -s "$GITHUB_WORKSPACE/$APK_PATH"
           ls -lh "$GITHUB_WORKSPACE/$APK_PATH"
 
-      - name: Verify APK signature
+      - name: Verify APK
         run: |
           set -euo pipefail
-
           BT="$ANDROID_HOME/build-tools/$ANDROID_BUILD_TOOLS"
 
           "$BT/apksigner" verify --verbose \
