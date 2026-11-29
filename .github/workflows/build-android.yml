@@ -1,8 +1,52 @@
+
+name: Build Gali Delivery APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: false
-          packages: ''
 
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
+
+      - name: Install Godot 4.3
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+          sudo mv Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+
+      - name: Extract project
+        run: |
+          unzip -oq gali_delivery_github_ready.zip -d project
+          find project -name project.godot
+
+      - name: Check project
+        run: |
+          test -n "$(find project -name project.godot -print -quit)"
+
+      - name: Upload project for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: gali-delivery-source
+          path: project/
+          
