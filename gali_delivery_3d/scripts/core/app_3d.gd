@@ -1,7 +1,6 @@
 extends Node
-## App3D (autoload): minimal M3D-1 scaffold host.
-## This is intentionally small: it proves project/config wiring only.
-## It is NOT a gameplay manager and must not be presented as finished gameplay.
+## App3D (autoload): minimal 3D host/scaffold fallback.
+## M3D-1 scaffold remains available; M3D-2 uses StreetLevel as main scene.
 
 const SCAFFOLD_SCRIPT := "res://scripts/core/scaffold_screen.gd"
 
