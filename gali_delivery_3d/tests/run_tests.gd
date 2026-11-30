@@ -34,7 +34,7 @@ func _test_project_settings() -> void:
 	_check(str(ProjectSettings.get_setting("rendering/renderer/rendering_method.mobile")) == "mobile", "mobile rendering method is mobile")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 720, "viewport width is 720")
 	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 1280, "viewport height is 1280")
-	var features := ProjectSettings.get_setting("application/config/features")
+	var features: Variant = ProjectSettings.get_setting("application/config/features")
 	_check(features is PackedStringArray and (features as PackedStringArray).has("4.3"), "project declares Godot 4.3 feature")
 	_check(features is PackedStringArray and (features as PackedStringArray).has("Mobile"), "project declares Mobile feature")
 
@@ -71,11 +71,11 @@ func _test_scaffold_screen() -> void:
 	_check(script != null, "scaffold screen script loads")
 	if script == null:
 		return
-	var screen := script.new()
+	var screen: Object = script.new()
 	_check(screen is Control, "scaffold screen creates Control")
 	if not (screen is Control):
-		if screen is Object:
-			(screen as Object).free()
+		if screen != null:
+			screen.free()
 		return
 	var control := screen as Control
 	get_root().add_child(control)
