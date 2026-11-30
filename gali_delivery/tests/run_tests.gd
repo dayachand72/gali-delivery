@@ -15,6 +15,11 @@ func _check(cond: bool, label: String) -> void:
 		print("FAIL: ", label)
 
 func _initialize() -> void:
+	# SceneTree.initialize() calls this before root->_set_tree(), so autoloads
+	# and scenes have not run _ready() yet. Run on the first message-queue flush.
+	_run_all.call_deferred()
+
+func _run_all() -> void:
 	_test_scoring()
 	_test_save_schema()
 	_test_levels()
@@ -297,25 +302,28 @@ func _simulate(
 		player.advance(_STEP, throttle, brake, steer, handbrake)
 
 func _test_drive_scene() -> void:
+	# Loaded at runtime (not compile time) so the scene script's autoload
+	# references resolve after the autoloads exist.
+	var drive_script := load("res://scripts/drive/drive_test_screen.gd") as GDScript
 	var packed := load("res://scenes/DriveTest.tscn") as PackedScene
 	_check(packed != null, "DriveTest scene loads")
 	if packed == null:
 		return
-	var screen := packed.instantiate() as DriveTestScreen
-	_check(screen != null, "DriveTest scene root is DriveTestScreen")
+	var screen = packed.instantiate()
+	_check(screen != null and screen.get_script() == drive_script, "DriveTest scene root is DriveTestScreen")
 	if screen == null:
 		return
 	get_root().add_child(screen)
 	_check(screen.is_inside_tree(), "DriveTest scene enters the tree")
 
-	var track := screen.track
-	var player := screen.player
-	var camera := screen.camera
+	var track: TestTrack = screen.track
+	var player: PlayerScooter = screen.player
+	var camera: DriveCamera = screen.camera
 	_check(track != null, "test track builds")
 	_check(player != null, "player scooter is instantiated")
 	_check(camera != null, "follow camera is instantiated")
 	if track == null or player == null or camera == null:
-		screen.queue_free()
+		screen.free()
 		return
 
 	_check(track.wall_bodies.size() == 4, "test track has four outer walls")
@@ -335,7 +343,8 @@ func _test_drive_scene() -> void:
 	_check(camera.target == player, "camera follows the player")
 	_check(camera.position_smoothing_enabled, "camera position smoothing is enabled")
 	_check(camera.position_smoothing_speed > 0.0, "camera uses a smooth follow speed")
-	_check(camera.zoom.is_equal_approx(Vector2.ONE * DriveTestScreen.ZOOM_PX_PER_M), "camera uses the test zoom")
+	var drive_consts: Dictionary = drive_script.get_script_constant_map()
+	_check(camera.zoom.is_equal_approx(Vector2.ONE * float(drive_consts.get("ZOOM_PX_PER_M", 0.0))), "camera uses the test zoom")
 	_check(camera.limit_right > camera.limit_left and camera.limit_bottom > camera.limit_top, "camera limits cover the track")
 	player.reset_scooter(Vector2(30.0, 97.5), 0.0)
 	camera._physics_process(_STEP)
@@ -384,4 +393,4 @@ func _test_drive_scene() -> void:
 	_check(player.global_position.is_equal_approx(track.spawn_position), "out-of-bounds scooter resets to spawn")
 	_check(track.world_rect.grow(1.0).has_point(player.global_position), "scooter stays inside the test area")
 
-	screen.queue_free()
+	screen.free()
