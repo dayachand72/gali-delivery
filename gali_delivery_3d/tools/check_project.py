@@ -24,9 +24,15 @@ REQUIRED = [
     "icon.svg",
     "README.md",
     "scenes/Main3D.tscn",
+    "scenes/StreetLevel.tscn",
     "scripts/core/app_3d.gd",
     "scripts/core/main_3d.gd",
     "scripts/core/scaffold_screen.gd",
+    "scripts/game/street_level.gd",
+    "scripts/game/scooter.gd",
+    "scripts/game/follow_camera.gd",
+    "scripts/game/delivery_mission.gd",
+    "scripts/ui/touch_controls.gd",
     "tests/run_tests.gd",
     "tools/check_project.py",
     ".gitignore",
@@ -113,6 +119,9 @@ def check_gd_scripts() -> None:
         "CharacterBody3D", "VehicleBody3D", "RigidBody3D", "StaticBody3D", "Area3D",
         "Camera3D", "SpringArm3D", "MeshInstance3D", "CollisionShape3D", "DirectionalLight3D",
         "WorldEnvironment", "Marker3D", "Timer", "AudioStreamPlayer", "AudioStreamPlayer3D",
+        "BoxMesh", "CylinderMesh", "SphereMesh", "CapsuleMesh", "PlaneMesh", "PrismMesh",
+        "BoxShape3D", "CylinderShape3D", "SphereShape3D", "CapsuleShape3D", "WorldBoundaryShape3D",
+        "StandardMaterial3D", "ORMMaterial3D", "Environment", "Sky", "ProceduralSkyMaterial",
     }
 
     for path in GD_FILES:
