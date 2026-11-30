@@ -3,7 +3,7 @@ name: Build Gali Delivery Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/m1-drive]
   workflow_dispatch:
 
 permissions:
