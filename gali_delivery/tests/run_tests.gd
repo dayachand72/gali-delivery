@@ -16,10 +16,12 @@ func _check(cond: bool, label: String) -> void:
 
 func _initialize() -> void:
 	_test_scoring()
+	_test_save_schema()
 	_test_levels()
 	_test_orders()
 	_test_scooter()
 	_test_vehicle()
+	_test_drive_scene()
 	print("%d checks, %d failed" % [_checks, _fails])
 	quit(1 if _fails > 0 else 0)
 
@@ -37,7 +39,13 @@ func _test_scoring() -> void:
 	_check(Scoring.upgrade_cost("engine", 3) == -1, "engine maxed")
 	_check(Scoring.scooter_speed(0, true) < Scoring.scooter_speed(0, false), "rain is slower")
 
+func _test_save_schema() -> void:
+	_check(int(Save.data.get("version", 0)) == 1, "save schema version stays 1")
+	for key in ["coins", "stars", "engine", "bumper", "lang", "sfx", "music", "volume", "tutorial_seen", "resume"]:
+		_check(Save.data.has(key), "save keeps %s" % key)
+
 func _test_levels() -> void:
+	_check(LevelManager.LEVEL_COUNT == 20, "Classic mode keeps 20 levels")
 	for n in range(1, LevelManager.LEVEL_COUNT + 1):
 		var d := LevelManager.load_level(n)
 		_check(not d.is_empty(), "level %d loads and validates" % n)
@@ -272,3 +280,102 @@ func _test_driving_actions() -> void:
 		if InputMap.has_action(action):
 			var events := InputMap.action_get_events(action)
 			_check(not events.is_empty(), "input action has a binding: %s" % action)
+
+# --- M1-C playable test track ----------------------------------------------
+
+func _simulate(
+	player: PlayerScooter, steps: int, throttle: float,
+	brake: float, steer: float, handbrake: bool
+) -> void:
+	for i in range(steps):
+		player.advance(_STEP, throttle, brake, steer, handbrake)
+
+func _test_drive_scene() -> void:
+	var packed := load("res://scenes/DriveTest.tscn") as PackedScene
+	_check(packed != null, "DriveTest scene loads")
+	if packed == null:
+		return
+	var screen := packed.instantiate() as DriveTestScreen
+	_check(screen != null, "DriveTest scene root is DriveTestScreen")
+	if screen == null:
+		return
+	get_root().add_child(screen)
+	_check(screen.is_inside_tree(), "DriveTest scene enters the tree")
+
+	var track := screen.track
+	var player := screen.player
+	var camera := screen.camera
+	_check(track != null, "test track builds")
+	_check(player != null, "player scooter is instantiated")
+	_check(camera != null, "follow camera is instantiated")
+	if track == null or player == null or camera == null:
+		screen.queue_free()
+		return
+
+	_check(track.wall_bodies.size() == 4, "test track has four outer walls")
+	_check(track.obstacle_bodies.size() == 4, "test track has four obstacles")
+	_check(track.island_body != null, "test track has a solid inner island")
+	if not track.wall_bodies.is_empty():
+		_check(track.wall_bodies[0].collision_layer == TestTrack.LAYER_WORLD, "walls use the world physics layer")
+		_check(track.wall_bodies[0].get_node_or_null("CollisionShape2D") != null, "walls have collision shapes")
+
+	_check(player.global_position.is_equal_approx(track.spawn_position), "scooter spawns at the track start")
+	_check(is_equal_approx(player.rotation, track.spawn_heading), "scooter spawns facing along the road")
+	_check(player.model != null, "player owns a vehicle model")
+	_check(player.collision_layer == TestTrack.LAYER_PLAYER, "player uses the player physics layer")
+	_check(player.collision_mask == TestTrack.LAYER_WORLD, "player collides with the world layer")
+	_check(player.get_node_or_null("CollisionShape2D") != null, "player has a collision shape")
+
+	_check(camera.target == player, "camera follows the player")
+	_check(camera.position_smoothing_enabled, "camera position smoothing is enabled")
+	_check(camera.position_smoothing_speed > 0.0, "camera uses a smooth follow speed")
+	_check(camera.zoom.is_equal_approx(Vector2.ONE * DriveTestScreen.ZOOM_PX_PER_M), "camera uses the test zoom")
+	_check(camera.limit_right > camera.limit_left and camera.limit_bottom > camera.limit_top, "camera limits cover the track")
+	player.reset_scooter(Vector2(30.0, 97.5), 0.0)
+	camera._physics_process(_STEP)
+	_check(camera.global_position.is_equal_approx(player.global_position), "camera tracks the scooter position")
+
+	# Bottom outer wall: drive straight into it and confirm the body cannot cross.
+	player.reset_scooter(Vector2(40.0, 105.0), PI * 0.5)
+	_simulate(player, 240, 1.0, 0.0, 0.0, false)
+	_check(player.global_position.y > 107.0, "scooter reaches the bottom wall")
+	_check(player.global_position.y <= TestTrack.WORLD_RECT.end.y - 0.5, "wall prevents crossing the boundary")
+	_check(player.model.collision_count > 0, "wall collision is reported by the body")
+
+	# Construction obstacle on the bottom straight: drive into its lower edge.
+	player.reset_scooter(Vector2(55.0, 104.0), -PI * 0.5)
+	_simulate(player, 240, 1.0, 0.0, 0.0, false)
+	_check(player.global_position.y < 103.5, "scooter moves toward the obstacle")
+	_check(player.global_position.y > 99.0, "obstacle prevents crossing")
+	_check(player.model.collision_count > 0, "obstacle collision is reported by the body")
+
+	# Acceleration, braking, steering and reverse through the node wrapper.
+	player.reset_scooter(Vector2(10.0, 45.0), 0.0)
+	_simulate(player, 60, 1.0, 0.0, 0.0, false)
+	var accelerated := player.model.current_forward_speed()
+	_check(accelerated > 1.0, "scooter accelerates in the test scene")
+	_check(player.global_position.x > 10.5, "accelerating moves the scooter forward")
+	_simulate(player, 15, 0.0, 1.0, 0.0, false)
+	var braked := player.model.current_forward_speed()
+	_check(braked < accelerated, "braking reduces speed in the test scene")
+	_check(braked >= 0.0, "short braking does not reverse immediately")
+
+	player.reset_scooter(Vector2(10.0, 90.0), 0.0)
+	_simulate(player, 45, 1.0, 0.0, 1.0, false)
+	_check(absf(wrapf(player.rotation, -PI, PI)) > 0.08, "steering turns the scooter in the test scene")
+
+	player.reset_scooter(Vector2(10.0, 50.0), 0.0)
+	_simulate(player, 120, 0.0, 1.0, 0.0, false)
+	_check(player.model.current_forward_speed() < -0.5, "brake from rest engages reverse in the test scene")
+	_check(player.global_position.x < 9.5, "reverse moves the scooter backwards")
+
+	_check(player.model.is_valid(), "drive integration leaves a valid vehicle state")
+	_check(is_finite(player.global_position.x) and is_finite(player.global_position.y), "player position stays finite")
+
+	# The safety net is the last line of defence if a physics edge case escapes.
+	player.reset_scooter(Vector2(-4.0, 50.0), 0.0)
+	screen._process(_STEP)
+	_check(player.global_position.is_equal_approx(track.spawn_position), "out-of-bounds scooter resets to spawn")
+	_check(track.world_rect.grow(1.0).has_point(player.global_position), "scooter stays inside the test area")
+
+	screen.queue_free()

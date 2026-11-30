@@ -11,6 +11,18 @@
   "en": "Play",
   "hi": "खेलें"
  },
+ "drive_test": {
+  "en": "Drive Test (Temporary)",
+  "hi": "ड्राइव टेस्ट (अस्थायी)"
+ },
+ "speed": {
+  "en": "Speed",
+  "hi": "रफ़्तार"
+ },
+ "drive_hint": {
+  "en": "W/S accelerate & brake · A/D steer · Space handbrake · R reset",
+  "hi": "W/S चलाएँ व रोकें · A/D मोड़ें · Space हैंडब्रेक · R रीसेट"
+ },
  "continue": {
   "en": "Continue",
   "hi": "जारी रखें"

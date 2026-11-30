@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/drive/drive_test_screen.gd" id="1"]
+
+[node name="DriveTest" type="Control"]
+script = ExtResource("1")

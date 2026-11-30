@@ -2,6 +2,8 @@ extends Node
 ## GameManager (autoload "Game"): screen navigation, Android back button and
 ## app pause / resume / close handling. Gameplay itself lives in GameScreen.
 
+const DRIVE_TEST_SCENE := preload("res://scenes/DriveTest.tscn")
+
 var host: Node                      # set by Main; screens are added here
 var current: Screen
 
@@ -41,7 +43,12 @@ func go(screen_name: String) -> void:
 		"levels": _show(LevelSelectScreen.new())
 		"garage": _show(GarageScreen.new())
 		"settings": _show(SettingsScreen.new())
+		"drive_test": _show_drive_test()
 		_: _show(MenuScreen.new())
+
+## Loads the M1 test track directly so the scene and its script stay together.
+func _show_drive_test() -> void:
+	_show(DRIVE_TEST_SCENE.instantiate() as Screen)
 
 ## Starts level n. `resume` is a saved snapshot for that level, or {} for a fresh start.
 func start_level(n: int, resume: Dictionary = {}) -> void:

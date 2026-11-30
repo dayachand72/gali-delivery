@@ -36,6 +36,9 @@ func build() -> void:
 	var p := UIKit.button(Loc.t("play"), UIKit.TEAL, Vector2(0, 96), 38)
 	p.pressed.connect(func(): Audio.play("tap"); Game.start_level(Save.highest_unlocked(LevelManager.LEVEL_COUNT)))
 	col.add_child(p)
+	var drive := UIKit.button(Loc.t("drive_test"), UIKit.BLUE, Vector2(0, 84), 30)
+	drive.pressed.connect(func(): Audio.play("tap"); Game.go("drive_test"))
+	col.add_child(drive)
 	for entry in [["levels", "levels"], ["garage", "garage"], ["settings", "settings"]]:
 		var b := UIKit.button(Loc.t(entry[0]), UIKit.ORANGE, Vector2(0, 84), 34)
 		var target: String = entry[1]

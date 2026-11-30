@@ -42,7 +42,8 @@ for p in gd:
         n = m.group(1)
         builtin = {"Node2D","Control","Label","Button","VBoxContainer","HBoxContainer","GridContainer","ColorRect","PanelContainer",
                    "ScrollContainer","HSlider","Theme","StyleBoxFlat","AudioStreamPlayer","SystemFont","Gradient","GradientTexture2D",
-                   "Sprite2D","CanvasItemMaterial","InputEventKey"}
+                   "Sprite2D","CanvasItemMaterial","InputEventKey","CanvasLayer","StaticBody2D",
+                   "CollisionShape2D","RectangleShape2D"}
         if n not in classes and n not in builtin:
             errs.append(f"{rel}: unknown class {n}")
 print(f"checked {len(gd)} GDScript files, {len(classes)} class_names")
