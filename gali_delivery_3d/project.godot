@@ -1,0 +1,35 @@
+; Gali Delivery 3D - Godot 4.3 project (M3D-1 scaffold)
+; Separate from gali_delivery/ Classic. No Classic files are modified by this project.
+config_version=5
+
+[application]
+
+config/name="Gali Delivery 3D"
+run/main_scene="res://scenes/Main3D.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/quit_on_go_back=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+App3D="*res://scripts/core/app_3d.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
