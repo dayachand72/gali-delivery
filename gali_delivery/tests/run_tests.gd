@@ -40,9 +40,15 @@ func _test_scoring() -> void:
 	_check(Scoring.scooter_speed(0, true) < Scoring.scooter_speed(0, false), "rain is slower")
 
 func _test_save_schema() -> void:
-	_check(int(Save.data.get("version", 0)) == 1, "save schema version stays 1")
+	# The -s entry script compiles before autoloads are registered, so resolve
+	# Save through the tree root at runtime instead of using the bare name.
+	var save := get_root().get_node_or_null("Save")
+	_check(save != null, "Save autoload is available")
+	if save == null:
+		return
+	_check(int(save.data.get("version", 0)) == 1, "save schema version stays 1")
 	for key in ["coins", "stars", "engine", "bumper", "lang", "sfx", "music", "volume", "tutorial_seen", "resume"]:
-		_check(Save.data.has(key), "save keeps %s" % key)
+		_check(save.data.has(key), "save keeps %s" % key)
 
 func _test_levels() -> void:
 	_check(LevelManager.LEVEL_COUNT == 20, "Classic mode keeps 20 levels")
