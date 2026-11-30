@@ -243,7 +243,7 @@ jobs:
             "$GITHUB_WORKSPACE/$APK_PATH"
 
           "$BT/aapt" dump badging \
-            "$GITHUB_WORKSPACE/$APK_PATH" | head -10
+            "$GITHUB_WORKSPACE/$APK_PATH" | head -10 || echo "::warning::aapt dump badging failed (diagnostic only)"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
