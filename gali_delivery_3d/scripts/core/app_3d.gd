@@ -22,7 +22,7 @@ func show_scaffold() -> void:
 	if script == null:
 		push_warning("App3D: scaffold script missing")
 		return
-	var node := script.new()
+	var node: Object = script.new()
 	if node is Control:
 		current = node as Control
 		host.add_child(current)
