@@ -80,8 +80,8 @@ func _test_scaffold_screen() -> void:
 	var control := screen as Control
 	get_root().add_child(control)
 	_check(control.get_node_or_null("Background") is ColorRect, "scaffold has background")
-	_check(control.get_node_or_null("Center/Panel/Margin/Content/TitleLabel") is Label, "scaffold has title label")
-	var status := control.get_node_or_null("Center/Panel/Margin/Content/StatusLabel") as Label
+	_check(control.find_child("TitleLabel", true, false) is Label, "scaffold has title label")
+	var status := control.find_child("StatusLabel", true, false) as Label
 	_check(status != null, "scaffold has status label")
 	if status != null:
 		_check(status.text.find("no playable 3D gameplay yet") != -1, "scaffold status is explicit about non-gameplay")
