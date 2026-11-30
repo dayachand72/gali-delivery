@@ -1,0 +1,93 @@
+{
+ "id": 15,
+ "name_en": "First Rain",
+ "name_hi": "पहली बारिश",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaa.HaH.HH.",
+  ".HHH.HaF.HH.",
+  "............",
+  ".HHT.HHH.HH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  "............",
+  ".HHH.HaH.TH.",
+  ".HHH.SaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": true,
+ "hint": "rain",
+ "orders": [
+  {
+   "id": 1,
+   "house": 53,
+   "cell": [
+    3,
+    12
+   ],
+   "door": [
+    4,
+    12
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 13.6
+  },
+  {
+   "id": 2,
+   "house": 34,
+   "cell": [
+    9,
+    7
+   ],
+   "door": [
+    8,
+    7
+   ],
+   "landmark": "pharmacy",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 17.6
+  },
+  {
+   "id": 3,
+   "house": 9,
+   "cell": [
+    5,
+    2
+   ],
+   "door": [
+    4,
+    2
+   ],
+   "landmark": "tea",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 21.6
+  }
+ ],
+ "traffic": [],
+ "par_time": 12.0,
+ "best_order": [
+  1,
+  2,
+  3
+ ],
+ "feasible_orders": 6,
+ "total_orders_permutations": 6
+}

@@ -1,0 +1,234 @@
+{
+ "id": 17,
+ "name_en": "Monsoon Traffic",
+ "name_hi": "बरसात का ट्रैफ़िक",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaa.HaH.HH.",
+  ".HHH.HaF.HH.",
+  "............",
+  ".HHT.HHH.HH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  "............",
+  ".HHH.HaH.TH.",
+  ".HHH.SaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": true,
+ "hint": null,
+ "orders": [
+  {
+   "id": 1,
+   "house": 53,
+   "cell": [
+    3,
+    12
+   ],
+   "door": [
+    4,
+    12
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 30.0
+  },
+  {
+   "id": 2,
+   "house": 20,
+   "cell": [
+    9,
+    4
+   ],
+   "door": [
+    9,
+    5
+   ],
+   "landmark": "pharmacy",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 24.8
+  },
+  {
+   "id": 3,
+   "house": 32,
+   "cell": [
+    5,
+    7
+   ],
+   "door": [
+    4,
+    7
+   ],
+   "landmark": "temple",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 21.6
+  },
+  {
+   "id": 4,
+   "house": 50,
+   "cell": [
+    10,
+    11
+   ],
+   "door": [
+    11,
+    11
+   ],
+   "landmark": "tea",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 16.8
+  }
+ ],
+ "traffic": [
+  {
+   "path": [
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     11,
+     10
+    ]
+   ],
+   "phase": 0
+  },
+  {
+   "path": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     4,
+     13
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     15
+    ]
+   ],
+   "phase": 6
+  }
+ ],
+ "par_time": 21.7,
+ "best_order": [
+  4,
+  3,
+  2,
+  1
+ ],
+ "feasible_orders": 20,
+ "total_orders_permutations": 24
+}

@@ -1,0 +1,41 @@
+; Gali Delivery - Godot 4.x project file
+config_version=5
+
+[application]
+
+config/name="Gali Delivery"
+config/name_localized={
+"hi": "गली डिलीवरी"
+}
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+; The Android back button is handled in code (pause menu / go back), not auto-quit.
+config/quit_on_go_back=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+Save="*res://scripts/core/save_system.gd"
+Loc="*res://scripts/core/localization.gd"
+Audio="*res://scripts/core/audio_manager.gd"
+Game="*res://scripts/core/game_manager.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

@@ -1,0 +1,111 @@
+{
+ "id": 10,
+ "name_en": "Sweet Rush",
+ "name_hi": "मिठाई की भागदौड़",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSHWHaT.HH.",
+  ".aaa.HaH.HH.",
+  ".HHH.HaF.HH.",
+  ".....P......",
+  ".HHT.HHH.HH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHHCFH.",
+  "............",
+  ".HHH.HaH.TH.",
+  "PHHH.SaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": false,
+ "hint": null,
+ "orders": [
+  {
+   "id": 1,
+   "house": 56,
+   "cell": [
+    10,
+    12
+   ],
+   "door": [
+    11,
+    12
+   ],
+   "landmark": "tea",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 15.8
+  },
+  {
+   "id": 2,
+   "house": 38,
+   "cell": [
+    3,
+    8
+   ],
+   "door": [
+    4,
+    8
+   ],
+   "landmark": "tea",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 19.9
+  },
+  {
+   "id": 3,
+   "house": 13,
+   "cell": [
+    7,
+    3
+   ],
+   "door": [
+    8,
+    3
+   ],
+   "landmark": "tea",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 23.4
+  },
+  {
+   "id": 4,
+   "house": 1,
+   "cell": [
+    1,
+    1
+   ],
+   "door": [
+    0,
+    1
+   ],
+   "landmark": "kirana",
+   "parcel": "medicine",
+   "urgency": "tight",
+   "coins": 45,
+   "deadline": 20.9
+  }
+ ],
+ "traffic": [],
+ "par_time": 19.3,
+ "best_order": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "feasible_orders": 14,
+ "total_orders_permutations": 24
+}

@@ -1,0 +1,111 @@
+{
+ "id": 9,
+ "name_en": "Diversion",
+ "name_hi": "डायवर्ज़न",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaaPHaH.HH.",
+  ".HHH.HaF.HH.",
+  "............",
+  ".HHT.HHHCHH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  ".........P..",
+  ".HHHCHaH.TH.",
+  ".HHH.SaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": false,
+ "hint": null,
+ "orders": [
+  {
+   "id": 1,
+   "house": 62,
+   "cell": [
+    3,
+    14
+   ],
+   "door": [
+    3,
+    15
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 12.7
+  },
+  {
+   "id": 2,
+   "house": 49,
+   "cell": [
+    7,
+    11
+   ],
+   "door": [
+    8,
+    11
+   ],
+   "landmark": "tea",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 16.2
+  },
+  {
+   "id": 3,
+   "house": 35,
+   "cell": [
+    10,
+    7
+   ],
+   "door": [
+    11,
+    7
+   ],
+   "landmark": "pharmacy",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 19.0
+  },
+  {
+   "id": 4,
+   "house": 7,
+   "cell": [
+    1,
+    2
+   ],
+   "door": [
+    0,
+    2
+   ],
+   "landmark": "kirana",
+   "parcel": "medicine",
+   "urgency": "tight",
+   "coins": 45,
+   "deadline": 17.8
+  }
+ ],
+ "traffic": [],
+ "par_time": 15.7,
+ "best_order": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "feasible_orders": 9,
+ "total_orders_permutations": 24
+}

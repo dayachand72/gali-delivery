@@ -1,0 +1,282 @@
+{
+ "title": {
+  "en": "Gali Delivery",
+  "hi": "गली डिलीवरी"
+ },
+ "subtitle": {
+  "en": "Last-mile challenge",
+  "hi": "आख़िरी मोड़ की चुनौती"
+ },
+ "play": {
+  "en": "Play",
+  "hi": "खेलें"
+ },
+ "continue": {
+  "en": "Continue",
+  "hi": "जारी रखें"
+ },
+ "levels": {
+  "en": "Levels",
+  "hi": "लेवल"
+ },
+ "garage": {
+  "en": "Garage",
+  "hi": "गैराज"
+ },
+ "settings": {
+  "en": "Settings",
+  "hi": "सेटिंग्स"
+ },
+ "back": {
+  "en": "Back",
+  "hi": "वापस"
+ },
+ "pause": {
+  "en": "Paused",
+  "hi": "रुका हुआ"
+ },
+ "resume": {
+  "en": "Resume",
+  "hi": "फिर शुरू करें"
+ },
+ "restart": {
+  "en": "Restart",
+  "hi": "दोबारा खेलें"
+ },
+ "menu": {
+  "en": "Main menu",
+  "hi": "मुख्य मेनू"
+ },
+ "go": {
+  "en": "GO!",
+  "hi": "चलो!"
+ },
+ "clear": {
+  "en": "Clear",
+  "hi": "हटाएँ"
+ },
+ "orders": {
+  "en": "Orders",
+  "hi": "ऑर्डर"
+ },
+ "house": {
+  "en": "House",
+  "hi": "मकान"
+ },
+ "near": {
+  "en": "near",
+  "hi": "पास में"
+ },
+ "tea": {
+  "en": "Chai Stall",
+  "hi": "चाय की दुकान"
+ },
+ "temple": {
+  "en": "Mandir",
+  "hi": "मंदिर"
+ },
+ "kirana": {
+  "en": "Kirana Shop",
+  "hi": "किराना दुकान"
+ },
+ "pharmacy": {
+  "en": "Pharmacy",
+  "hi": "दवाई की दुकान"
+ },
+ "parcel_box": {
+  "en": "Parcel",
+  "hi": "पार्सल"
+ },
+ "parcel_sweets": {
+  "en": "Sweets (fragile)",
+  "hi": "मिठाई (नाज़ुक)"
+ },
+ "parcel_medicine": {
+  "en": "Medicine (urgent)",
+  "hi": "दवाई (ज़रूरी)"
+ },
+ "blocked": {
+  "en": "Road blocked! No route.",
+  "hi": "रास्ता बंद है! कोई मार्ग नहीं।"
+ },
+ "delivered": {
+  "en": "Delivered!",
+  "hi": "डिलीवर हुआ!"
+ },
+ "late": {
+  "en": "Late",
+  "hi": "देर से"
+ },
+ "on_time": {
+  "en": "On time",
+  "hi": "समय पर"
+ },
+ "damaged": {
+  "en": "Damaged",
+  "hi": "टूट-फूट"
+ },
+ "level": {
+  "en": "Level",
+  "hi": "लेवल"
+ },
+ "level_complete": {
+  "en": "Level complete!",
+  "hi": "लेवल पूरा!"
+ },
+ "coins": {
+  "en": "Coins",
+  "hi": "सिक्के"
+ },
+ "time": {
+  "en": "Time",
+  "hi": "समय"
+ },
+ "hits": {
+  "en": "Bumps",
+  "hi": "टक्कर"
+ },
+ "par": {
+  "en": "Par",
+  "hi": "लक्ष्य"
+ },
+ "next": {
+  "en": "Next",
+  "hi": "अगला"
+ },
+ "retry": {
+  "en": "Retry",
+  "hi": "फिर से"
+ },
+ "locked": {
+  "en": "Complete the previous level first",
+  "hi": "पहले पिछला लेवल पूरा करें"
+ },
+ "engine": {
+  "en": "Engine",
+  "hi": "इंजन"
+ },
+ "engine_desc": {
+  "en": "Faster scooter",
+  "hi": "तेज़ स्कूटर"
+ },
+ "bumper": {
+  "en": "Bumper",
+  "hi": "बम्पर"
+ },
+ "bumper_desc": {
+  "en": "Shorter stop after a bump",
+  "hi": "टक्कर के बाद कम रुकना"
+ },
+ "buy": {
+  "en": "Upgrade",
+  "hi": "अपग्रेड"
+ },
+ "maxed": {
+  "en": "MAX",
+  "hi": "पूरा"
+ },
+ "not_enough": {
+  "en": "Not enough coins",
+  "hi": "सिक्के कम हैं"
+ },
+ "sound": {
+  "en": "Sound effects",
+  "hi": "आवाज़ें"
+ },
+ "music": {
+  "en": "Music",
+  "hi": "संगीत"
+ },
+ "language": {
+  "en": "Language",
+  "hi": "भाषा"
+ },
+ "reset": {
+  "en": "Reset progress",
+  "hi": "प्रगति मिटाएँ"
+ },
+ "reset_confirm": {
+  "en": "Tap again to erase all progress",
+  "hi": "सब कुछ मिटाने के लिए फिर दबाएँ"
+ },
+ "quit_hint": {
+  "en": "Press back again to exit",
+  "hi": "बाहर निकलने के लिए फिर वापस दबाएँ"
+ },
+ "rain_warning": {
+  "en": "Rain! Slower and harder to see",
+  "hi": "बारिश! धीमा और कम दिखता है"
+ },
+ "traffic_warning": {
+  "en": "Rickshaws on the road. Watch the timing!",
+  "hi": "सड़क पर रिक्शे हैं। समय का ध्यान रखें!"
+ },
+ "tap_house": {
+  "en": "Tap an order card or its house to plan your route",
+  "hi": "रास्ता बनाने के लिए ऑर्डर कार्ड या उसके मकान को दबाएँ"
+ },
+ "route_ready": {
+  "en": "Route ready. Press GO!",
+  "hi": "रास्ता तैयार। चलो! दबाएँ"
+ },
+ "stops": {
+  "en": "stops",
+  "hi": "पड़ाव"
+ },
+ "tut_1": {
+  "en": "Welcome! This is your depot. Deliver the parcel to the house number shown in the order card below.",
+  "hi": "स्वागत है! यह आपका डिपो है। नीचे के ऑर्डर कार्ड में दिखे मकान नंबर पर पार्सल पहुँचाएँ।"
+ },
+ "tut_2": {
+  "en": "Tap the order card (or the house on the map) to add it to your route.",
+  "hi": "ऑर्डर कार्ड (या नक्शे पर मकान) को दबाकर रास्ते में जोड़ें।"
+ },
+ "tut_3": {
+  "en": "Press GO! The scooter follows the roads by itself. Deliver before the deadline for full coins.",
+  "hi": "चलो! दबाएँ। स्कूटर सड़कों पर खुद चलेगा। पूरे सिक्कों के लिए समय सीमा से पहले पहुँचाएँ।"
+ },
+ "tut_order": {
+  "en": "With many orders, the ORDER you tap is the order you deliver. Tight deadlines first!",
+  "hi": "कई ऑर्डर हों तो जिस क्रम में दबाएँगे उसी क्रम में डिलीवरी होगी। जल्दी वाले पहले!"
+ },
+ "tut_alley": {
+  "en": "Narrow alleys (light brown) are shortcuts between streets.",
+  "hi": "संकरी गलियाँ (हल्की भूरी) सड़कों के बीच छोटा रास्ता हैं।"
+ },
+ "tut_parked": {
+  "en": "Parked scooters block the road. Your route avoids them automatically.",
+  "hi": "खड़े स्कूटर रास्ता रोकते हैं। आपका रास्ता उनसे अपने आप बचता है।"
+ },
+ "tut_construction": {
+  "en": "Construction blocks the road too. Look for another way round.",
+  "hi": "निर्माण कार्य से भी सड़क बंद है। दूसरा रास्ता ढूँढें।"
+ },
+ "tut_traffic": {
+  "en": "Rickshaws move back and forth. A bump stops you and breaks fragile sweets.",
+  "hi": "रिक्शे आगे-पीछे चलते हैं। टक्कर से रुकना पड़ता है और मिठाई टूट सकती है।"
+ },
+ "tut_rain": {
+  "en": "Rain makes everything slower and darker. Plan carefully!",
+  "hi": "बारिश में सब धीमा और अंधेरा हो जाता है। ध्यान से योजना बनाएँ!"
+ },
+ "ok": {
+  "en": "OK",
+  "hi": "ठीक है"
+ },
+ "skip": {
+  "en": "Skip",
+  "hi": "छोड़ें"
+ },
+ "star_rules": {
+  "en": "1★ all delivered   2★ all on time   3★ on time, fast, no bumps",
+  "hi": "1★ सब पहुँचे   2★ सब समय पर   3★ समय पर, तेज़, बिना टक्कर"
+ },
+ "cost": {
+  "en": "Cost",
+  "hi": "कीमत"
+ },
+ "lvl": {
+  "en": "Lv",
+  "hi": "स्तर"
+ }
+}

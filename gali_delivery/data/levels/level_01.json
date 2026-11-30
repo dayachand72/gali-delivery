@@ -1,0 +1,57 @@
+{
+ "id": 1,
+ "name_en": "First Delivery",
+ "name_hi": "पहली डिलीवरी",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaa.HaH.HH.",
+  ".HHH.HaF.HH.",
+  "............",
+  ".HHT.HHH.HH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  "............",
+  ".HHH.HaH.TH.",
+  ".HHH.SaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": false,
+ "hint": "tutorial",
+ "orders": [
+  {
+   "id": 1,
+   "house": 56,
+   "cell": [
+    10,
+    12
+   ],
+   "door": [
+    11,
+    12
+   ],
+   "landmark": "tea",
+   "parcel": "box",
+   "urgency": "loose",
+   "coins": 20,
+   "deadline": 33.8
+  }
+ ],
+ "traffic": [],
+ "par_time": 5.4,
+ "best_order": [
+  1
+ ],
+ "feasible_orders": 1,
+ "total_orders_permutations": 1
+}

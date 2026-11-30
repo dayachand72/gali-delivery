@@ -1,0 +1,311 @@
+{
+ "id": 20,
+ "name_en": "Gali Champion",
+ "name_hi": "गली चैंपियन",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "..........C.",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaa.HaH.HH.",
+  "WHHH.HaF.HH.",
+  "............",
+  ".HHTPHHH.HH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  "...........W",
+  ".HHH.HaH.TH.",
+  ".HHHCSaH.HH.",
+  ".aaa.HaH.HHP",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": true,
+ "hint": null,
+ "orders": [
+  {
+   "id": 1,
+   "house": 52,
+   "cell": [
+    2,
+    12
+   ],
+   "door": [
+    2,
+    13
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 23.6
+  },
+  {
+   "id": 2,
+   "house": 56,
+   "cell": [
+    10,
+    12
+   ],
+   "door": [
+    11,
+    12
+   ],
+   "landmark": "tea",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 31.6
+  },
+  {
+   "id": 3,
+   "house": 22,
+   "cell": [
+    1,
+    6
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "landmark": "tea",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 19.6
+  },
+  {
+   "id": 4,
+   "house": 13,
+   "cell": [
+    7,
+    3
+   ],
+   "door": [
+    8,
+    3
+   ],
+   "landmark": "tea",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 37.2
+  },
+  {
+   "id": 5,
+   "house": 10,
+   "cell": [
+    9,
+    2
+   ],
+   "door": [
+    8,
+    2
+   ],
+   "landmark": "tea",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 38.0
+  },
+  {
+   "id": 6,
+   "house": 41,
+   "cell": [
+    5,
+    9
+   ],
+   "door": [
+    5,
+    10
+   ],
+   "landmark": "temple",
+   "parcel": "medicine",
+   "urgency": "tight",
+   "coins": 45,
+   "deadline": 8.6
+  }
+ ],
+ "traffic": [
+  {
+   "path": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     11,
+     5
+    ]
+   ],
+   "phase": 2
+  },
+  {
+   "path": [
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ]
+   ],
+   "phase": 0
+  },
+  {
+   "path": [
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "phase": 5
+  }
+ ],
+ "par_time": 30.9,
+ "best_order": [
+  6,
+  3,
+  1,
+  2,
+  4,
+  5
+ ],
+ "feasible_orders": 31,
+ "total_orders_permutations": 720
+}

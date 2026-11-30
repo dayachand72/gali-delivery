@@ -1,0 +1,93 @@
+{
+ "id": 6,
+ "name_en": "Parked Scooters",
+ "name_hi": "खड़ी गाड़ियाँ",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaa.HaH.HH.",
+  ".HHH.HaF.HH.",
+  "............",
+  ".HHT.HHH.HH.",
+  ".HHHPHKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  "........P...",
+  ".HHH.HaH.TH.",
+  ".HHHPSaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": false,
+ "hint": "parked",
+ "orders": [
+  {
+   "id": 1,
+   "house": 39,
+   "cell": [
+    2,
+    9
+   ],
+   "door": [
+    2,
+    10
+   ],
+   "landmark": "pharmacy",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 16.5
+  },
+  {
+   "id": 2,
+   "house": 15,
+   "cell": [
+    10,
+    3
+   ],
+   "door": [
+    11,
+    3
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 22.4
+  },
+  {
+   "id": 3,
+   "house": 51,
+   "cell": [
+    1,
+    12
+   ],
+   "door": [
+    0,
+    12
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 14.8
+  }
+ ],
+ "traffic": [],
+ "par_time": 12.9,
+ "best_order": [
+  3,
+  1,
+  2
+ ],
+ "feasible_orders": 5,
+ "total_orders_permutations": 6
+}

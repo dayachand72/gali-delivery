@@ -1,0 +1,111 @@
+{
+ "id": 16,
+ "name_en": "Wet Lanes",
+ "name_hi": "भीगी गलियाँ",
+ "cols": 12,
+ "rows": 16,
+ "grid": [
+  "............",
+  ".HHH.HaH.HS.",
+  ".HSH.HaT.HH.",
+  ".aaa.HaHPHH.",
+  ".HHH.HaF.HH.",
+  "............",
+  "PHHT.HHH.HH.",
+  ".HHH.HKH.HH.",
+  ".HHH.aaa.aa.",
+  ".FHH.HHH.FH.",
+  "............",
+  ".HHHPHaH.TH.",
+  ".HHH.SaH.HH.",
+  ".aaa.HaH.HH.",
+  ".SHH.HaH.HS.",
+  "............"
+ ],
+ "start": [
+  4,
+  15
+ ],
+ "rain": true,
+ "hint": null,
+ "orders": [
+  {
+   "id": 1,
+   "house": 51,
+   "cell": [
+    1,
+    12
+   ],
+   "door": [
+    0,
+    12
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 15.2
+  },
+  {
+   "id": 2,
+   "house": 28,
+   "cell": [
+    10,
+    6
+   ],
+   "door": [
+    11,
+    6
+   ],
+   "landmark": "pharmacy",
+   "parcel": "sweets",
+   "urgency": "normal",
+   "coins": 35,
+   "deadline": 23.6
+  },
+  {
+   "id": 3,
+   "house": 8,
+   "cell": [
+    3,
+    2
+   ],
+   "door": [
+    4,
+    2
+   ],
+   "landmark": "kirana",
+   "parcel": "box",
+   "urgency": "normal",
+   "coins": 20,
+   "deadline": 28.4
+  },
+  {
+   "id": 4,
+   "house": 49,
+   "cell": [
+    7,
+    11
+   ],
+   "door": [
+    8,
+    11
+   ],
+   "landmark": "tea",
+   "parcel": "medicine",
+   "urgency": "tight",
+   "coins": 45,
+   "deadline": 13.0
+  }
+ ],
+ "traffic": [],
+ "par_time": 19.9,
+ "best_order": [
+  1,
+  4,
+  2,
+  3
+ ],
+ "feasible_orders": 7,
+ "total_orders_permutations": 24
+}
